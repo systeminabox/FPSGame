@@ -219,7 +219,7 @@ MonoBehaviour:
   m_text: Mine charge depleted. Head back to the ship to recharge.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0feab61af35c6df4fa91a03d5dfe5a32, type: 2}
-  m_sharedMaterial: {fileID: 799695409656195133, guid: 0feab61af35c6df4fa91a03d5dfe5a32, type: 2}
+  m_sharedMaterial: {fileID: -1156407262553266511, guid: 0feab61af35c6df4fa91a03d5dfe5a32, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
