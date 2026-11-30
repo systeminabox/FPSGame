@@ -20,6 +20,8 @@ public class Waypoints : MonoBehaviour
 
     private void Update()
     {
+        if(target == null) return;
+        
         float minx = image.GetPixelAdjustedRect().width / 2;
         float maxx = Screen.width - minx;
         
