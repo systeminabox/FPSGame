@@ -15,9 +15,19 @@ public class ShipManager : Singleton<ShipManager>
     private void Start()
     {
         ship = FindAnyObjectByType<ShipController>();
-        weaponCam = GameObject.FindGameObjectWithTag("WeaponCam").GetComponent<Camera>();
-        shipCam = ship.cam;
-        playerCam = GameObject.FindGameObjectWithTag("PlayerCam").GetComponent<CinemachineCamera>();
+        
+        var wea = GameObject.FindGameObjectWithTag("WeaponCam");
+        if(wea != null)
+            weaponCam = wea.GetComponent<Camera>();
+        
+        if(ship != null)
+            shipCam = ship.CinemachineCamera;
+        
+        var playerCamGO = GameObject.FindGameObjectWithTag("PlayerCam");
+        if(playerCamGO != null)
+            playerCam = playerCamGO.GetComponent<CinemachineCamera>();
+        
+        
         brain = FindAnyObjectByType<CinemachineBrain>();
     }
 
@@ -29,11 +39,13 @@ public class ShipManager : Singleton<ShipManager>
 
     public IEnumerator SwitchControl(bool toShip)
     {
+        if(!ship) yield break;
         if (toShip)
         {
             shipCam.Prioritize();
             ControllingShip = true;
             weaponCam.enabled = false;
+            InputManager.Instance.SetMode("Ship");
             Debug.Log("Switched to ship");
         }
         else
@@ -48,6 +60,7 @@ public class ShipManager : Singleton<ShipManager>
             {
                 yield return null;
             }
+            InputManager.Instance.SetMode("Player");
             weaponCam.enabled = true;
             Debug.Log("Switched to player");
         }

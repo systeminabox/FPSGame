@@ -18,7 +18,7 @@ public class VattalusPlayerDetector : MonoBehaviour
         //we can safely ignore collission that happen at the very beggining, this would break certain initializations further up the event chain
         if (Time.time <= 0.1f) return;
 
-        if (other.GetComponent<VattalusFirstPersonCamera>())
+        if (other.gameObject.CompareTag("Player"))
         {
             if (OnPlayerEnter != null) OnPlayerEnter.Invoke();
         }
@@ -28,7 +28,7 @@ public class VattalusPlayerDetector : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         _playerInsideCollider = false;
-        if (other.GetComponent<VattalusFirstPersonCamera>())
+        if (other.gameObject.CompareTag("Player"))
         {
             if (OnPlayerExit != null) OnPlayerExit.Invoke();
         }
