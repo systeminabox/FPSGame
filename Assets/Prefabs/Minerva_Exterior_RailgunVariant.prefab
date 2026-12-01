@@ -3523,6 +3523,7 @@ GameObject:
   - component: {fileID: 3364391132388650692}
   - component: {fileID: 8467740744676930729}
   - component: {fileID: 7332921217135523687}
+  - component: {fileID: 8494931089786094352}
   m_Layer: 7
   m_Name: Minerva_Exterior_RailgunVariant
   m_TagString: Untagged
@@ -3609,6 +3610,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   chargePerSecond: 1
+--- !u!114 &8494931089786094352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5551478020607371114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02ae57f4a36585943bb5cf7cb4f9e207, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &5586035808394291085
 GameObject:
   m_ObjectHideFlags: 0
@@ -11579,6 +11592,10 @@ PrefabInstance:
     - target: {fileID: 1173104764904677946, guid: a905549f2e9a429c994951b293c53810, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1208091821492046577, guid: a905549f2e9a429c994951b293c53810, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1208091821492046577, guid: a905549f2e9a429c994951b293c53810, type: 3}
       propertyPath: onAnimationEndEvent.m_PersistentCalls.m_Calls.Array.size

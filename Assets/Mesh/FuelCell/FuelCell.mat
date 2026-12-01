@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: FuelCell
-  m_Shader: {fileID: -6465566751694194690, guid: 9dc1986f1923149789d59a7a18e84e67, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 04f0704ec3423954d959bac7da3cbe9e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseColor:
-        m_Texture: {fileID: 2800000, guid: dab5386b881d84ce1ae11c5e1d2f3fc5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6e2e93e101425f24996732b5ee4c28b6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -62,7 +62,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Emission:
-        m_Texture: {fileID: 2800000, guid: 925595000cfec438999b97bd54f4c904, type: 3}
+        m_Texture: {fileID: 2800000, guid: 05708e69bb6c0b843a1b6d83f398110a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
