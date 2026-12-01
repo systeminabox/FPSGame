@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,7 +21,11 @@ public class Waypoints : MonoBehaviour
 
     private void Update()
     {
-        if(target == null) return;
+        if(!target|| !image || !distance)
+        {
+            Debug.LogWarning($"Waypoint is not set up correctly. {string.Join(", ", new[] { !target ? "target" : null, !image ? "image" : null, !distance ? "distance" : null }.Where(n => n != null))} is null");
+            return;
+        }
         
         float minx = image.GetPixelAdjustedRect().width / 2;
         float maxx = Screen.width - minx;
