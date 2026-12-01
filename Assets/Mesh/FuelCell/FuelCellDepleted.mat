@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseColor:
-        m_Texture: {fileID: 2800000, guid: 6e2e93e101425f24996732b5ee4c28b6, type: 3}
+        m_Texture: {fileID: 2800000, guid: 93d9e2b9bf787b546878efe8042e6214, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -62,7 +62,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Emission:
-        m_Texture: {fileID: 2800000, guid: 05708e69bb6c0b843a1b6d83f398110a, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3313fd05a65730b4ba223c48317e7f50, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -82,7 +82,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Normal:
-        m_Texture: {fileID: 2800000, guid: 282532c1962914846be06fa008804d43, type: 3}
+        m_Texture: {fileID: 2800000, guid: e729fe2c656530a46804dbf27eda3ac3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
