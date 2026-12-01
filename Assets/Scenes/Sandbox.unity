@@ -962,10 +962,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a31003b222e465b93b4e930cda568d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  NumberOfEnemies: 1
-  SpawnInterval: 1
+  NumberOfEnemies: 10
+  SpawnInterval: 200
   EnemyPrefabs:
   - {fileID: 1607995375225728636, guid: 39e1563fa37366b43bc4ae72b62feeb8, type: 3}
+  - {fileID: 6462222311778585352, guid: 78a8f931154d9074dbb4af41b734b783, type: 3}
   spawnMethod: 0
   spawnRadius: 50
 --- !u!4 &611766352
@@ -2416,6 +2417,14 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1147212852}
+    - target: {fileID: 6649558419134552556, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
+      propertyPath: m_Antialiasing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6649558419134552556, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6649558419134552556, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       propertyPath: 'm_Cameras.Array.data[0]'
       value: 

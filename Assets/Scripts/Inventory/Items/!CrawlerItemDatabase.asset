@@ -1,25 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d3eb4dd6b104e2b91c8f043ea3a2fed, type: 3}
-  m_Name: '!CrawlerItemDatabase'
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory.ItemDatabase
-  items:
-  - {fileID: 11400000, guid: 42bbd413015202c4ea486370beb69970, type: 2}
-  - {fileID: 11400000, guid: c728b66ce1b09464e8b26fd240d622f5, type: 2}
-  - {fileID: 11400000, guid: e002be0c864ae4f7eb85d4a6b44aed49, type: 2}
-  - {fileID: 11400000, guid: b328d555ab2f650448514e637274ed0c, type: 2}
-  - {fileID: 11400000, guid: 45390947b5b2944e395ba5b7ca8b3c25, type: 2}
-  - {fileID: 11400000, guid: 947a0e4dd855ed241b03fb7214116195, type: 2}
-  - {fileID: 11400000, guid: 8182961557bb63641a5fb90c0bbe76ca, type: 2}
-  - {fileID: 11400000, guid: fb406681740a4114aabb4e6a398ef846, type: 2}
-  - {fileID: 11400000, guid: 77292ca4b2f54bd4982f73c56d2827ea, type: 2}
-  nextID: 10
+version https://git-lfs.github.com/spec/v1
+oid sha256:72a080b1a08c50c01561389130e0147e8b8efc5703ed0642af2ac812dc890f2a
+size 1192
