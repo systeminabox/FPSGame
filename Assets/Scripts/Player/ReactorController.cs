@@ -12,6 +12,9 @@ public class ReactorController : MonoBehaviour
     public GameObject rightCell;
     InventoryContainer inventoryContainer;
     public string fuelCellItemName = "fuelCell";
+
+    public AudioClip fuelCellPlaceSound;
+    public AudioClip noFuelCellSound;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,6 +38,7 @@ public class ReactorController : MonoBehaviour
             {
                 FullFuelCellCount++;
                 
+                if(fuelCellPlaceSound) AudioManager.Instance.PlaySfx(fuelCellPlaceSound);
                 if (FullFuelCellCount >= fuelCellToWin)
                 {
                     Debug.Log("You win!");
@@ -51,6 +55,10 @@ public class ReactorController : MonoBehaviour
                     lfc.transform.position = leftCell.transform.position;
                     
                 }
+            }
+            else
+            {
+                if(noFuelCellSound) AudioManager.Instance.PlaySfx(noFuelCellSound);
             }
         }
         
