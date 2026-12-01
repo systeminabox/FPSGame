@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
-
 public class EnemySpawner : MonoBehaviour
 {
     public int NumberOfEnemies = 5;
@@ -13,10 +12,8 @@ public class EnemySpawner : MonoBehaviour
     public List<Enemy> EnemyPrefabs = new List<Enemy>();
     public SpawnMethod spawnMethod = SpawnMethod.RoundRobin;
     public float spawnRadius = 100f;
-    
-    
-    private Dictionary<int, ObjectPool> EnemyObjectPools = new Dictionary<int, ObjectPool>();
 
+    private Dictionary<int, ObjectPool> EnemyObjectPools = new Dictionary<int, ObjectPool>();
 
     private void Awake()
     {
@@ -28,7 +25,6 @@ public class EnemySpawner : MonoBehaviour
 
     private void Start()
     {
-        
         StartCoroutine(SpawnEnemies());
     }
 
@@ -50,17 +46,17 @@ public class EnemySpawner : MonoBehaviour
             {
                 SpawnRandom();
             }
-            
+
             spawnedEnemies++;
-            
+
             yield return wait;
         }
     }
-    
+
     private void SpawnRoundRobin(int spawnedEnemies)
     {
         int spawnIndex = spawnedEnemies % EnemyPrefabs.Count;
-        
+
         DoSpawnEnemy(spawnIndex);
     }
 
@@ -68,7 +64,7 @@ public class EnemySpawner : MonoBehaviour
     {
         DoSpawnEnemy(Random.Range(0, EnemyPrefabs.Count));
     }
-    
+
     private void DoSpawnEnemy(int spawnIndex)
     {
         PoolableObject poolableObject = EnemyObjectPools[spawnIndex].GetObject();
@@ -76,29 +72,46 @@ public class EnemySpawner : MonoBehaviour
         if (poolableObject != null)
         {
             Enemy enemy = poolableObject.GetComponent<Enemy>();
-            
-            
-            
-           
 
             var randomPosition = Random.insideUnitCircle * spawnRadius;
-            Vector3 position = new Vector3(randomPosition.x + transform.position.x,transform.position.y , randomPosition.y + transform.position.z);
-            
+
+            Vector3 position = new Vector3(
+                randomPosition.x + transform.position.x,
+                transform.position.y,
+                randomPosition.y + transform.position.z
+            );
+
             NavMeshHit hit;
-            if (NavMesh.SamplePosition(position, out hit, spawnRadius, NavMesh.AllAreas))
+
+            NavMeshQueryFilter filter = new NavMeshQueryFilter();
+            filter.agentTypeID = enemy.Agent.agentTypeID;
+            filter.areaMask = NavMesh.AllAreas;
+
+            if (NavMesh.SamplePosition(position, out hit, spawnRadius, filter))
             {
-                enemy.Agent.Warp(hit.position);
-                //enable the enemy
-                GameObject player = GameManager.Instance.Player;
-                if (player)
+                enemy.Agent.enabled = false;
+
+                enemy.transform.position = hit.position;
+
+                enemy.Agent.enabled = true;
+
+                if (enemy.Agent.isOnNavMesh)
                 {
-                    enemy.Movement.target = player.transform;
-                    enemy.Agent.enabled = true;
-                    enemy.Movement.StartChasing();
+                    GameObject player = GameManager.Instance.Player;
+
+                    if (player)
+                    {
+                        enemy.Movement.target = player.transform;
+                        enemy.Movement.StartChasing();
+                    }
+                    else
+                    {
+                        Debug.LogError("No player found from GameManager.", gameObject);
+                    }
                 }
                 else
                 {
-                    Debug.LogError("No player found from GameManager when trying to spawn enemy. Did you forget to register the player?", gameObject);
+                    Debug.LogError("Enemy Agent is not attached to the NavMesh!", gameObject);
                 }
             }
             else
