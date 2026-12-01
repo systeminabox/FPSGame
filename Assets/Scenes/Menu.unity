@@ -3521,9 +3521,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 579e1d660ae7f9745a470cc49d5be1fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
-  mainMenuPanel: {fileID: 0}
-  optionsPanel: {fileID: 0}
-  creditsPanel: {fileID: 0}
 --- !u!114 &1799146359
 MonoBehaviour:
   m_ObjectHideFlags: 0
