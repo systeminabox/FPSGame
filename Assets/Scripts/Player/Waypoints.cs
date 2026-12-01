@@ -18,14 +18,18 @@ public class Waypoints : MonoBehaviour
     public TextMeshProUGUI distance;
     public DistanceUnits distanceUnits;
     
-
-    private void Update()
+    private void Start()
     {
         if(!target|| !image || !distance)
         {
             Debug.LogWarning($"Waypoint is not set up correctly. {string.Join(", ", new[] { !target ? "target" : null, !image ? "image" : null, !distance ? "distance" : null }.Where(n => n != null))} is null");
-            return;
+            Destroy(this);
         }
+    }
+
+    private void Update()
+    {
+        
         
         float minx = image.GetPixelAdjustedRect().width / 2;
         float maxx = Screen.width - minx;

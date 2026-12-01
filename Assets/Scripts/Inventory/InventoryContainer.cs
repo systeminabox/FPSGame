@@ -41,6 +41,24 @@ namespace Inventory
             return false;
         }
         
+        public bool RemoveItem(string id, int quantity = 1)
+        {
+
+            var item = InventoryManager.Instance.itemDatabase.GetItem(id);
+            if (item == null) return false;
+            return RemoveItem(item, quantity);
+        }
+
+        public bool ContainsItem(ItemDefinition item)
+        {
+            return items.ContainsKey(item);
+        }
+
+        public bool ContainsItem(string id)
+        {
+            return items.ContainsKey(InventoryManager.Instance.itemDatabase.GetItem(id));
+        }
+        
         public void ClearItems()
         {
             items.Clear();
