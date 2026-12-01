@@ -48,13 +48,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6255809313052512552, guid: 689100263153a4f59b00cb91e923d350, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: -5860293612710680928, guid: 689100263153a4f59b00cb91e923d350, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: -4343972772518872844, guid: 689100263153a4f59b00cb91e923d350, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: -1095629935904713230, guid: 689100263153a4f59b00cb91e923d350, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 81d355925f5ff48aeb3ee3bfb48ecbe2, type: 2}
+    - target: {fileID: 276414418293230804, guid: 689100263153a4f59b00cb91e923d350, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 689100263153a4f59b00cb91e923d350, type: 3}
       propertyPath: m_Name
       value: LaserGun
+      objectReference: {fileID: 0}
+    - target: {fileID: 9015129913744793152, guid: 689100263153a4f59b00cb91e923d350, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
