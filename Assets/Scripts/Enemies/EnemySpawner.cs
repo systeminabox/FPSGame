@@ -8,6 +8,7 @@ using Random = UnityEngine.Random;
 public class EnemySpawner : MonoBehaviour
 {
     public int NumberOfEnemies = 5;
+    public float DelayBeforeFirstWave = 10f;
     public float SpawnInterval = 1f;
     public List<Enemy> EnemyPrefabs = new List<Enemy>();
     public SpawnMethod spawnMethod = SpawnMethod.RoundRobin;
@@ -32,7 +33,7 @@ public class EnemySpawner : MonoBehaviour
     {
         WaitForSeconds wait = new WaitForSeconds(SpawnInterval);
 
-        yield return wait;
+        yield return new WaitForSeconds(DelayBeforeFirstWave);
 
         int spawnedEnemies = 0;
 

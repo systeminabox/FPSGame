@@ -283,5 +283,7 @@ public partial class InputManager : Singleton<InputManager>
     public static void SetCursorState(bool newState)
     {
         Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !newState;
+        
     }
 }

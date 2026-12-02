@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
 
     private void UpdatePlayerHealth(HealthChangeInfo obj)
     {
-        Debug.Log("Player health changed to " + obj.Percent);
+        //Debug.Log("Player health changed to " + obj.Percent);
         PlayerHealth = obj.Percent;
     }
 

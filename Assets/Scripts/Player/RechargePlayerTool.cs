@@ -30,7 +30,7 @@ public class RechargePlayerTool : MonoBehaviour
     }
     public void StopRecharge()
     {
-        StopCoroutine(Recharge());
+        StopAllCoroutines();
     }
 
     public IEnumerator Recharge()
