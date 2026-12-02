@@ -809,6 +809,7 @@ GameObject:
   - component: {fileID: 4960671528579324768}
   - component: {fileID: 2604941682691354704}
   - component: {fileID: 1244899800427713538}
+  - component: {fileID: 7996481192904194107}
   m_Layer: 12
   m_Name: SciFiDrone
   m_TagString: Untagged
@@ -926,8 +927,8 @@ MonoBehaviour:
   useUIBar: 0
   healthBar: {fileID: 0}
   invulnerable: 0
-  hitSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 14413569653795840bfe09afc9be68de, type: 3}
+  deathSound: {fileID: 8300000, guid: a069f8c4f8aed3b42b2ebd0c28ec25ba, type: 3}
   deathType: 1
   itemsDroppedOnDeath:
   - item: {fileID: 11400000, guid: 947a0e4dd855ed241b03fb7214116195, type: 2}
@@ -971,7 +972,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedAttackRadius
   sphereCollider: {fileID: 2604941682691354704}
-  damage: 10
+  damage: 0.25
   attackDelay: 0.5
   onVisionAnimation: OpenGuns
   onLoseVisionAnimation: CloseGuns
@@ -990,6 +991,27 @@ MonoBehaviour:
   MaxAmmo: 20
   onReloadAnimation: Reload
   ReloadDelay: 0.663
+--- !u!65 &7996481192904194107
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4298187966573843554}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1 &4963461599800028348
 GameObject:
   m_ObjectHideFlags: 0

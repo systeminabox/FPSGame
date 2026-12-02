@@ -8,7 +8,7 @@ using UnityEngine.VFX;
 public class Bullet : AutoDestroyPoolableObject
 {
     public float MoveSpeed = 10f;
-    public int Damage = 1;
+    public float Damage = 1;
     public Rigidbody Rigidbody;
     public TrailRenderer TrailRenderer;
 

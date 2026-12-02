@@ -480,7 +480,7 @@ GameObject:
   - component: {fileID: 545194160195907033}
   - component: {fileID: 6039670660465099375}
   - component: {fileID: 1382487230943715785}
-  - component: {fileID: 6871491567450227262}
+  - component: {fileID: 1918061901929366041}
   m_Layer: 8
   m_Name: PlayerCapsule
   m_TagString: Player
@@ -613,11 +613,16 @@ MonoBehaviour:
   mineLayer:
     serializedVersion: 2
     m_Bits: 5120
+  mineVfxLayer:
+    serializedVersion: 2
+    m_Bits: 0
   mineRoot: {fileID: 6887132430673674605}
   laserBeam: {fileID: 4991043598411683194}
   chargeBar: {fileID: 0}
   chargeDepletedUI: {fileID: 0}
   impactEffectPrefab: {fileID: 1943535771030779220, guid: 3b579b1ce23d4594bb8253f6cf28c130, type: 3}
+  impactOffset: 0.1
+  impactSound: {fileID: 0}
   maxCharge: 100
   chargeCostPerMineTick: 1
 --- !u!114 &1382487230943715785
@@ -632,7 +637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81669ded781482fac9689659817d7ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.Inventory
---- !u!114 &6871491567450227262
+--- !u!114 &1918061901929366041
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -641,10 +646,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8616685848737228372}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93776f9ce8e44e76bb2c702d06027f06, type: 3}
+  m_Script: {fileID: 11500000, guid: f50594ba91344711972dc7b4995d1907, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasicBody
-  maxHealth: 100
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBody
+  maxHealth: 200
   useUIBar: 0
   healthBar: {fileID: 0}
   invulnerable: 0

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4963765586313902537}
   - component: {fileID: 1161004091963365741}
   - component: {fileID: 8343231248524722003}
+  - component: {fileID: 100232590969182055}
   m_Layer: 5
   m_Name: Slot
   m_TagString: Untagged
@@ -140,6 +141,19 @@ MonoBehaviour:
   itemName: {fileID: 8254740621230873020}
   itemQuantity: {fileID: 6956725275236891436}
   quantity: 0
+--- !u!114 &100232590969182055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85330551142822202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7b2495ac16344484d317b54d3429b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  clickSound: {fileID: 8300000, guid: d31e2b0620524064ca36d2502ad04bc3, type: 3}
 --- !u!1 &832456415142019982
 GameObject:
   m_ObjectHideFlags: 0

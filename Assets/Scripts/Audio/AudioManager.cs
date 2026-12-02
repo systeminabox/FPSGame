@@ -26,7 +26,7 @@ using UnityEngine.Audio;
       [SerializeField] private AudioSource musicIntroSource;
       [SerializeField] private AudioSource musicLoopSource;
    
-      private readonly List<SfxVoice> sfxVoices = new List<SfxVoice>();
+      private readonly List<SfxVoice> _sfxVoices = new List<SfxVoice>();
       [SerializeField] private AudioMixerGroup sfxGroup;
       [SerializeField] private AudioMixerGroup musicGroup;
       [SerializeField] int sfxPoolSize = 10;
@@ -54,7 +54,7 @@ using UnityEngine.Audio;
 
       public List<SfxVoice> GetSfxSource()
       {
-         return sfxVoices;
+         return _sfxVoices;
       }
 
       public AudioSource GetMusicSource()
@@ -81,7 +81,7 @@ using UnityEngine.Audio;
          SfxVoice voice = new SfxVoice(null);
 
          // Use a free voice if there is one
-         foreach (var v in sfxVoices)
+         foreach (var v in _sfxVoices)
          {
             if (!v.Source.isPlaying)
             {
@@ -93,8 +93,8 @@ using UnityEngine.Audio;
          // Otherwise steal the oldest
          if (voice.Source == null)
          {
-            voice = sfxVoices[0];
-            foreach (var v in sfxVoices)
+            voice = _sfxVoices[0];
+            foreach (var v in _sfxVoices)
             {
                if (v.StartTime < voice.StartTime)
                   voice = v;
@@ -123,7 +123,7 @@ using UnityEngine.Audio;
             var source = sfxChild.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.outputAudioMixerGroup = sfxGroup;
-            sfxVoices.Add(new SfxVoice { Source = source });
+            _sfxVoices.Add(new SfxVoice { Source = source });
          }
          CreateAudioDecks();
       
@@ -261,5 +261,23 @@ using UnityEngine.Audio;
       
          return Mathf.Log10(vmax) * 20;
       }
-   
+
+      public void StopSfx(AudioClip impactSound)
+      {
+         foreach (var voice in _sfxVoices)
+         {
+            if (voice.Source.clip == impactSound)
+            {
+               voice.Source.Stop();
+            }
+         }
+      }
+
+      public void StopAllSfx()
+      {
+         foreach (var voice in _sfxVoices)
+         {
+            voice.Source.Stop();
+         }
+      }
    }

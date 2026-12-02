@@ -108,8 +108,8 @@ MonoBehaviour:
   useUIBar: 0
   healthBar: {fileID: 0}
   invulnerable: 0
-  hitSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: e8620e3c786bfea4cb99e4a4d50d77bf, type: 3}
+  deathSound: {fileID: 8300000, guid: ac9249296263c6f49b16239b4a98fa65, type: 3}
   deathType: 0
   itemDefinition: {fileID: 11400000, guid: 42bbd413015202c4ea486370beb69970, type: 2}
   meshFilter: {fileID: 0}

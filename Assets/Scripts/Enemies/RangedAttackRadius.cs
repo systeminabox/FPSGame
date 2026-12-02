@@ -36,14 +36,16 @@ public class RangedAttackRadius: AttackRadius
     {
         base.Awake();
         
-        bulletPool = ObjectPool.CreateInstance(bulletPrefab, Mathf.CeilToInt((1 / attackDelay) * bulletPrefab.AutoDestroyAfterSeconds));
         
         
     }
 
-  
+    private void Start()
+    {
+        bulletPool = ObjectPool.CreateInstance(bulletPrefab, Mathf.CeilToInt((1 / attackDelay) * bulletPrefab.AutoDestroyAfterSeconds));
 
-    
+    }
+
 
     protected override IEnumerator Attack()
     {

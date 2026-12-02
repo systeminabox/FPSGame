@@ -1,20 +1,20 @@
 ﻿using System;
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D))]
-public class MusicTrigger2D : MonoBehaviour
+[RequireComponent(typeof(BoxCollider))]
+public class MusicTrigger : MonoBehaviour
 {
     public MusicCue musicCue;
-    private BoxCollider2D _collider;
+    private BoxCollider _collider;
     
     
     public void Awake()
     {
-        _collider = GetComponent<BoxCollider2D>();
+        _collider = GetComponent<BoxCollider>();
         _collider.isTrigger = true;
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter(Collider other)
     {
         if(!musicCue) return;
         if (other.CompareTag("Player"))

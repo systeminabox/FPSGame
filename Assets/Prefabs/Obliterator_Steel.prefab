@@ -361,8 +361,8 @@ MonoBehaviour:
   useUIBar: 0
   healthBar: {fileID: 0}
   invulnerable: 0
-  hitSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 14413569653795840bfe09afc9be68de, type: 3}
+  deathSound: {fileID: 8300000, guid: a069f8c4f8aed3b42b2ebd0c28ec25ba, type: 3}
   deathType: 0
   itemsDroppedOnDeath:
   - item: {fileID: 11400000, guid: 8182961557bb63641a5fb90c0bbe76ca, type: 2}
@@ -407,7 +407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RangedAttackRadius
   sphereCollider: {fileID: 691437225988162229}
   damage: 10
-  attackDelay: 0.5
+  attackDelay: 3
   onVisionAnimation: OnVision
   onLoseVisionAnimation: OnLoseVision
   onAttackAnimation: OnAttack

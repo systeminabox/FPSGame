@@ -1,5 +1,6 @@
 using Inventory;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ReactorController : MonoBehaviour
 {
@@ -45,6 +46,12 @@ public class ReactorController : MonoBehaviour
                     rightCell.SetActive(false);
                     var rfc = Instantiate(fuelCellObject.fullFuelCell, rightCell.transform.parent, false);
                     rfc.transform.position = rightCell.transform.position;
+                    
+                    SceneManager.LoadScene(3);
+                    
+                       
+
+
                     return;
                 }
 

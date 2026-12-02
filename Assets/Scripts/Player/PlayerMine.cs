@@ -26,11 +26,15 @@ public class PlayerMine: MonoBehaviour
 
     [SerializeField] private GameObject impactEffectPrefab;
     [SerializeField] private float impactOffset = 0.1f;
+    [SerializeField] private AudioClip impactSound;
+    
     private GameObject _impactEffect;
     public float maxCharge = 100f;
     public float chargeCostPerMineTick = 1f;
     private float _charge;
     public float Charge => _charge;
+    
+    private bool canPlaySFX = true;
     
     private void Start()
     {
@@ -48,6 +52,13 @@ public class PlayerMine: MonoBehaviour
         _impactEffect.SetActive(false);
     }
 
+    IEnumerator ResetAudio()
+    {
+        var introLength = (double)impactSound.samples / (double)impactSound.frequency;
+        yield return new WaitForSeconds((float)introLength);
+        canPlaySFX = true;
+    }
+
     private void Update()
     {
         if (InputManager.Instance.PrimaryFireInput)
@@ -58,13 +69,28 @@ public class PlayerMine: MonoBehaviour
                 StartCoroutine(ShowChargeDepletedUI());
                 return;
             }
+
             
-            var didHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit hit, mineLayer);
             
-            var didVfxHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit vfxHit, mineVfxLayer);
+            var didHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit hit, mineLayer, QueryTriggerInteraction.Ignore);
+            
+            var didVfxHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit vfxHit, mineVfxLayer, QueryTriggerInteraction.Ignore);
             //Debug.Log(vfxHit.point);
             
             laserBeam.SetActive(true);
+            if (didVfxHit)
+            {
+                if (impactSound)
+                {
+                    if (canPlaySFX)
+                    {
+                        canPlaySFX = false;
+                        StartCoroutine(ResetAudio());
+                        AudioManager.Instance.PlaySfx(impactSound);
+                    }
+                    
+                }
+            }
             
             var maxRange = mineRoot.position + mineRoot.forward * interactRange;
             var pos = vfxHit.point - (mineRoot.forward * impactOffset);
@@ -111,6 +137,9 @@ public class PlayerMine: MonoBehaviour
         else
         {
             currentTarget = null;
+            StopCoroutine(ResetAudio());
+            canPlaySFX = true;
+            AudioManager.Instance.StopSfx(impactSound);
             _impactEffect.SetActive(false);
             mineTimer = mineCooldown;
             laserBeam.SetActive(false);

@@ -8,7 +8,7 @@ public class AttackRadius : MonoBehaviour
 {
     public SphereCollider sphereCollider;
     protected List<BasicBody> damageables = new List<BasicBody>();
-    public int damage = 10;
+    public float damage = 10;
     public float attackDelay = .5f;
 
     public delegate void AttackEvent(BasicBody Target);

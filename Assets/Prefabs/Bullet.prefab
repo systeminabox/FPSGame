@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6753051285693410204}
   - component: {fileID: 6116786969350079688}
   - component: {fileID: 2196894078878846919}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,16 +90,16 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2305
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 4096
+    m_Bits: 30454
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.11
+  m_Radius: 0.29
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5389740641534638720
 GameObject:
@@ -112,7 +112,7 @@ GameObject:
   - component: {fileID: 9190874989725071590}
   - component: {fileID: 3627235116089804718}
   - component: {fileID: 6389666186451904241}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,7 +201,7 @@ GameObject:
   m_Component:
   - component: {fileID: 755280197407375131}
   - component: {fileID: 6686407960549384346}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BulletTrail
   m_TagString: Untagged
   m_Icon: {fileID: 0}

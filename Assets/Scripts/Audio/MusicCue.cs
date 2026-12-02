@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 
-[CreateAssetMenu(fileName = "New Music Cue", menuName = "Audio/Music Cue", order = 0)]
+[CreateAssetMenu(fileName = "New Music Cue", menuName = "Audio/Music Cue")]
 public class MusicCue : ScriptableObject
 {
     public AudioClip introClip;
