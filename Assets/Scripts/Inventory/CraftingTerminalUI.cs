@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -29,6 +30,8 @@ public class CraftingTerminalUI : MonoBehaviour
     [SerializeField] private bool isCrafting = false;
     
     [SerializeField] private float timePerCraft = 1f;
+    
+    public Action onCraftingWindowClosed;
     
     private CraftingRecipe _targetRecipe;
     private int maxCraftable = 0;
@@ -105,6 +108,8 @@ public class CraftingTerminalUI : MonoBehaviour
             crafterInventoryUI.SetActive(false);
             InputManager.SetCursorState(true);
             CloseRecipePicker();
+            Debug.Log("Closing crafting window");
+            onCraftingWindowClosed?.Invoke();
             open = false;
         }
         
@@ -127,6 +132,8 @@ public class CraftingTerminalUI : MonoBehaviour
             playerInventoryUI.SetActive(false);
             CloseRecipePicker();
             InputManager.SetCursorState(true);
+            Debug.Log("Closing crafting window");
+            onCraftingWindowClosed?.Invoke();
             open = false;
         }
     }

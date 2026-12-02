@@ -1,5 +1,6 @@
 using Inventory;
 using UnityEngine;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshCollider), typeof(MeshRenderer))]
 public class ResourceBody : BasicBody
@@ -8,6 +9,8 @@ public class ResourceBody : BasicBody
     public MeshFilter meshFilter;
     public MeshRenderer meshRenderer;
     public MeshCollider meshCollider;
+
+    public VisualEffect gibletprefab;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,6 +40,13 @@ public class ResourceBody : BasicBody
     protected override void HandleDeath()
     {
         Debug.Log("Pickup");
+        
+        if (gibletprefab)
+        {
+            var giblet =Instantiate(gibletprefab, transform.position, Quaternion.identity);
+            giblet.SetVector3("Target", GameManager.Instance.Player.transform.position);
+        }
+        
         InventoryManager.Instance.playerInventoryContainer.AddItem(itemDefinition);
         base.HandleDeath();
     }

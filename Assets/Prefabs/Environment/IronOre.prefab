@@ -108,11 +108,14 @@ MonoBehaviour:
   useUIBar: 0
   healthBar: {fileID: 0}
   invulnerable: 0
+  hitSound: {fileID: 0}
   deathSound: {fileID: 0}
+  deathType: 0
   itemDefinition: {fileID: 11400000, guid: 42bbd413015202c4ea486370beb69970, type: 2}
   meshFilter: {fileID: 0}
   meshRenderer: {fileID: 0}
   meshCollider: {fileID: 0}
+  gibletprefab: {fileID: 1268676229636368394, guid: 98a6dee0565056d4984a758ed6aba6dd, type: 3}
 --- !u!64 &7734350512667204215
 MeshCollider:
   m_ObjectHideFlags: 0

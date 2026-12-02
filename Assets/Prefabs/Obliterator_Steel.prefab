@@ -366,9 +366,12 @@ MonoBehaviour:
   deathType: 0
   itemsDroppedOnDeath:
   - item: {fileID: 11400000, guid: 8182961557bb63641a5fb90c0bbe76ca, type: 2}
-    quantity: 10
+    quantity: 2
+    effectPrefab: {fileID: 689673898524814009, guid: 755be2c375aeec84ea9e55387480e754, type: 3}
   - item: {fileID: 11400000, guid: 947a0e4dd855ed241b03fb7214116195, type: 2}
-    quantity: 10
+    quantity: 2
+    effectPrefab: {fileID: 4009137418599694269, guid: 5d090d44579441348b244d0a79b74207, type: 3}
+  deathEffectPrefab: {fileID: 0}
 --- !u!135 &691437225988162229
 SphereCollider:
   m_ObjectHideFlags: 0
