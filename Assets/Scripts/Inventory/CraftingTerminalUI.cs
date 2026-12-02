@@ -239,15 +239,15 @@ public class CraftingTerminalUI : MonoBehaviour
         {
             playerinput3 = _playerInventoryContainer.items[recipe.input3]/recipe.input3Count;
             inputSlot3.UpdateItem(recipe.input3,playerinput3);
-            maxCraftable = Mathf.Min(playerinput1, playerinput2, playerinput3);
+            
         }
         else
         {
             inputSlot3.UpdateItem(null,0);
             playerinput3 = 0;
-            maxCraftable = Mathf.Min(playerinput1, playerinput2);
+            
         }
-        
+        maxCraftable = 1;
         
         
         outputSlot.UpdateItem(recipe.output,maxCraftable);
