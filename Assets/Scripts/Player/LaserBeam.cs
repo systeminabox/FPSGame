@@ -25,7 +25,7 @@ public class LaserBeam : MonoBehaviour
 
     private void FixedUpdate()
     {
-        lineRenderer.SetPosition(0, transform.position);
+        //lineRenderer.SetPosition(0, transform.position);
     }
 
     public void UpdateSpline(Vector3 start, Vector3 end)
@@ -33,7 +33,7 @@ public class LaserBeam : MonoBehaviour
         //convert parent position to world space
         
         
-        
+        end = transform.InverseTransformPoint(end);
         
         lineRenderer.SetPosition(1, end);
         

@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.UI;
 
 public class TutorialUIController : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class TutorialUIController : MonoBehaviour
 
     [Header("Hold Settings")]
     public float holdDuration = 1f;
+    [SerializeField] private Image closeProgress;
+
 
     private float holdTimer = 0f;
 
@@ -18,55 +21,40 @@ public class TutorialUIController : MonoBehaviour
     {
         // Display the first tutorial when the level starts.
         tipPanel.SetActive(true);
+        InputManager.Instance.SetPlayerCanMove(false);
 
         holdTimer = 0f;
     }
 
     private void Update()
     {
-        // Do nothing if the tutorial panel is not available.
-        if (tipPanel == null || !tipPanel.activeSelf)
-            return;
-
-        // Check if the player is holding the Left Mouse Button.
-        if (Mouse.current != null &&
-            Mouse.current.leftButton.isPressed)
+        if (InputManager.Instance.PrimaryFireInput)
         {
             holdTimer += Time.deltaTime;
-
-            // Close the tutorial after the required hold duration.
+            
             if (holdTimer >= holdDuration)
             {
-                CloseTutorial();
+                tipPanel.SetActive(false);
+                InputManager.Instance.SetPlayerCanMove(true);
             }
         }
         else
         {
-            // Reset the timer if the player releases the mouse.
-            holdTimer = 0f;
+            
+            if (holdTimer <= 0f)
+            {
+                holdTimer = 0f;
+            }
+            else
+            {
+                holdTimer -= Time.deltaTime;
+            }
         }
+
+        
+        
+        closeProgress.fillAmount = holdTimer / holdDuration;
     }
 
-    public void ShowTutorial(string message)
-    {
-        if (tipPanel == null || tutorialText == null)
-            return;
-
-        // Change the tutorial message.
-        tutorialText.text = message;
-
-        // Reset the hold timer.
-        holdTimer = 0f;
-
-        // Display the tutorial panel.
-        tipPanel.SetActive(true);
-    }
-
-    public void CloseTutorial()
-    {
-        holdTimer = 0f;
-
-        // Hide only the tutorial panel.
-        tipPanel.SetActive(false);
-    }
+    
 }

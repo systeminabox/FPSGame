@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,13 +15,18 @@ public class PlayerMine: MonoBehaviour
     private float mineTimer;
     [SerializeField]private float mineDamage = 10f;
     [SerializeField]private LayerMask mineLayer;
+    [SerializeField] private LayerMask mineVfxLayer;
     [SerializeField] private Transform mineRoot;
+    
 
     [SerializeField] private LaserBeam laserBeam;
     
     [SerializeField] private Image chargeBar;
     [SerializeField] private GameObject chargeDepletedUI;
-    
+
+    [SerializeField] private GameObject impactEffectPrefab;
+    [SerializeField] private float impactOffset = 0.1f;
+    private GameObject _impactEffect;
     public float maxCharge = 100f;
     public float chargeCostPerMineTick = 1f;
     private float _charge;
@@ -37,6 +43,9 @@ public class PlayerMine: MonoBehaviour
         chargeDepletedUI.SetActive(false);
         chargeBar.fillMethod = Image.FillMethod.Horizontal;
         chargeBar.fillAmount = _charge / maxCharge;
+        
+        _impactEffect = Instantiate(impactEffectPrefab, Vector3.zero, Quaternion.identity);
+        _impactEffect.SetActive(false);
     }
 
     private void Update()
@@ -51,8 +60,22 @@ public class PlayerMine: MonoBehaviour
             }
             
             var didHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit hit, mineLayer);
+            
+            var didVfxHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit vfxHit, mineVfxLayer);
+            //Debug.Log(vfxHit.point);
+            
             laserBeam.SetActive(true);
-            laserBeam.UpdateSpline(mineRoot.position, mineRoot.position + mineRoot.forward * interactRange);
+            
+            var maxRange = mineRoot.position + mineRoot.forward * interactRange;
+            var pos = vfxHit.point - (mineRoot.forward * impactOffset);
+            if (!didVfxHit) pos = maxRange;
+            var v = pos - mineRoot.position;
+            var length = v.magnitude;
+            var rotation = Quaternion.LookRotation((v/length).normalized);
+            _impactEffect.SetActive(didVfxHit);
+            _impactEffect.transform.position = pos;
+            _impactEffect.transform.rotation = rotation;
+            laserBeam.UpdateSpline(mineRoot.position, pos);
             
             if (didHit)
             {
@@ -88,6 +111,7 @@ public class PlayerMine: MonoBehaviour
         else
         {
             currentTarget = null;
+            _impactEffect.SetActive(false);
             mineTimer = mineCooldown;
             laserBeam.SetActive(false);
         }

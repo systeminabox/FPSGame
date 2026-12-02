@@ -10884,6 +10884,10 @@ PrefabInstance:
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1565168075226665938, guid: 3b36fbeffb1f493cafb405122b89015b, type: 3}
+      propertyPath: autoClose
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565168075226665938, guid: 3b36fbeffb1f493cafb405122b89015b, type: 3}
       propertyPath: connectedRoom1
       value: 
       objectReference: {fileID: 6714000238047136401}
@@ -10906,6 +10910,10 @@ PrefabInstance:
     - target: {fileID: 3493224766366609015, guid: 3b36fbeffb1f493cafb405122b89015b, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4747535917492103948, guid: 3b36fbeffb1f493cafb405122b89015b, type: 3}
+      propertyPath: defaultState
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8068291052953461203, guid: 3b36fbeffb1f493cafb405122b89015b, type: 3}
       propertyPath: m_Layer

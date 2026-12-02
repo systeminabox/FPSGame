@@ -140,7 +140,7 @@ LineRenderer:
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
-  m_UseWorldSpace: 1
+  m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
 --- !u!114 &4991043598411683194
@@ -369,7 +369,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5393215578589016641
 Transform:
   m_ObjectHideFlags: 0
@@ -615,6 +615,11 @@ MonoBehaviour:
     m_Bits: 5120
   mineRoot: {fileID: 6887132430673674605}
   laserBeam: {fileID: 4991043598411683194}
+  chargeBar: {fileID: 0}
+  chargeDepletedUI: {fileID: 0}
+  impactEffectPrefab: {fileID: 1943535771030779220, guid: 3b579b1ce23d4594bb8253f6cf28c130, type: 3}
+  maxCharge: 100
+  chargeCostPerMineTick: 1
 --- !u!114 &1382487230943715785
 MonoBehaviour:
   m_ObjectHideFlags: 0
