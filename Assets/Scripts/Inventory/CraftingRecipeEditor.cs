@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-
+#if UNITY_EDITOR
 namespace Inventory
 {
     [CustomEditor(typeof(CraftingRecipe))]
@@ -108,3 +108,4 @@ namespace Inventory
         }
     }
 }
+#endif

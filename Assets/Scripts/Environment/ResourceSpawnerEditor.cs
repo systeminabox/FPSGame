@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-
+#if UNITY_EDITOR
 namespace Environment.Editor
 {
     // Fully qualified base class: inside a namespace ending in ".Editor",
@@ -144,3 +144,4 @@ namespace Environment.Editor
         }
     }
 }
+#endif

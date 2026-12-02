@@ -1,6 +1,6 @@
 using UnityEditor;
 using UnityEngine;
-
+#if UNITY_EDITOR
 [CustomEditor(typeof(ShipManager))]
 public class ShipManagerEditor : Editor
 {
@@ -19,3 +19,4 @@ public class ShipManagerEditor : Editor
         }
     }
 }
+#endif
