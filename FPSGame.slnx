@@ -3,6 +3,7 @@
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="SpaceGraphicsToolkit.Terrain.csproj" />
   <Project Path="SpaceGraphicsToolkit.csproj" />
+  <Project Path="Unity.InputSystem.RebindingUI.csproj" />
   <Project Path="SpaceGraphicsToolkit.Galaxy.csproj" />
   <Project Path="Enviro3.Runtime.csproj" />
   <Project Path="CW.Common.csproj" />
