@@ -11,4 +11,16 @@ public static class PhysicsHelper
         Debug.DrawRay(start.position, direction * interactRange, color, 5f);
         return output;
     }
+    
+    public static Vector2? GetScreenSpaceFromWorldSpace(Vector3 worldPosition)
+    {
+        if (Camera.main)
+        {
+            return Camera.main.WorldToScreenPoint(worldPosition);
+        }
+        else
+        {
+            return null;
+        }
+    }
 }

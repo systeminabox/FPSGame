@@ -17,6 +17,7 @@ public class PlayerMine: MonoBehaviour
     [SerializeField] private LayerMask mineVfxLayer;
     [SerializeField] private Transform mineRoot;
     
+    [SerializeField] private Crosshair crosshair;
 
     [SerializeField] private LaserBeam laserBeam;
     
@@ -34,6 +35,8 @@ public class PlayerMine: MonoBehaviour
     public float Charge => _charge;
     
     private bool canPlaySFX = true;
+
+    private Vector2 _crosshairStartPos;
     
     private void Start()
     {
@@ -42,6 +45,8 @@ public class PlayerMine: MonoBehaviour
         
         _charge = maxCharge;
         if(chargeBar == null) Debug.LogError("No charge bar found");    
+        
+        _crosshairStartPos = crosshair.transform.position;
         
         chargeDepletedUI.SetActive(false);
         chargeBar.fillMethod = Image.FillMethod.Horizontal;
@@ -142,6 +147,23 @@ public class PlayerMine: MonoBehaviour
             _impactEffect.SetActive(false);
             mineTimer = mineCooldown;
             laserBeam.SetActive(false);
+            
+            
+            
+        }
+        
+        //place crosshair 
+        
+        var didCrosshairHit = PhysicsHelper.Raycast(mineRoot, mineRoot.forward, interactRange, out RaycastHit crosshairHit, mineVfxLayer, QueryTriggerInteraction.Ignore);
+        Vector2? crossHairPos = PhysicsHelper.GetScreenSpaceFromWorldSpace(crosshairHit.point);
+        if(crossHairPos.HasValue && didCrosshairHit)
+        {
+            crosshair.transform.position = crossHairPos.Value;
+        }
+        else
+        {
+            crosshair.transform.position = _crosshairStartPos;
+            
         }
     }
     
