@@ -5518,7 +5518,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5631800020160412586}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d9d86a823e22304d9cdbf90f61c17a7, type: 3}
+  m_Script: {fileID: 11500000, guid: 42b8ac9067fac744ea9be328809ab36f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   _menuCanvas: {fileID: 7323570018228283934}
@@ -5546,7 +5546,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5631800020160412586}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f42fa9c9fc920d342befb720c8b1eb0d, type: 3}
+  m_Script: {fileID: 11500000, guid: 7b0918914437ec6479d75e9931446ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   _masterVolumeSlider: {fileID: 1831257905569873786}
@@ -10388,7 +10388,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5980762871049797876, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_text
-      value: Shift
+      value: C
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350822, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Name
