@@ -1,4 +1,4 @@
-﻿using System;
+﻿
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,17 +10,24 @@ public class EnemySpawner : MonoBehaviour
     public int NumberOfEnemies = 5;
     public float DelayBeforeFirstWave = 10f;
     public float SpawnInterval = 1f;
+
     public List<Enemy> EnemyPrefabs = new List<Enemy>();
+
     public SpawnMethod spawnMethod = SpawnMethod.RoundRobin;
+
     public float spawnRadius = 100f;
 
-    private Dictionary<int, ObjectPool> EnemyObjectPools = new Dictionary<int, ObjectPool>();
+    private Dictionary<int, ObjectPool> EnemyObjectPools =
+        new Dictionary<int, ObjectPool>();
 
     private void Awake()
     {
         for (int i = 0; i < EnemyPrefabs.Count; i++)
         {
-            EnemyObjectPools.Add(i, ObjectPool.CreateInstance(EnemyPrefabs[i], NumberOfEnemies));
+            EnemyObjectPools.Add(
+                i,
+                ObjectPool.CreateInstance(EnemyPrefabs[i], NumberOfEnemies)
+            );
         }
     }
 
@@ -68,13 +75,15 @@ public class EnemySpawner : MonoBehaviour
 
     private void DoSpawnEnemy(int spawnIndex)
     {
-        PoolableObject poolableObject = EnemyObjectPools[spawnIndex].GetObject();
+        PoolableObject poolableObject =
+            EnemyObjectPools[spawnIndex].GetObject();
 
         if (poolableObject != null)
         {
             Enemy enemy = poolableObject.GetComponent<Enemy>();
 
-            var randomPosition = Random.insideUnitCircle * spawnRadius;
+            var randomPosition =
+                Random.insideUnitCircle * spawnRadius;
 
             Vector3 position = new Vector3(
                 randomPosition.x + transform.position.x,
@@ -85,10 +94,15 @@ public class EnemySpawner : MonoBehaviour
             NavMeshHit hit;
 
             NavMeshQueryFilter filter = new NavMeshQueryFilter();
+
             filter.agentTypeID = enemy.Agent.agentTypeID;
             filter.areaMask = NavMesh.AllAreas;
 
-            if (NavMesh.SamplePosition(position, out hit, spawnRadius, filter))
+            if (NavMesh.SamplePosition(
+                position,
+                out hit,
+                spawnRadius,
+                filter))
             {
                 enemy.Agent.enabled = false;
 
@@ -107,22 +121,37 @@ public class EnemySpawner : MonoBehaviour
                     }
                     else
                     {
-                        Debug.LogError("No player found from GameManager.", gameObject);
+                        Debug.LogError(
+                            "No player found from GameManager.",
+                            gameObject
+                        );
                     }
+
+                    // Register successfully spawned enemy
+                    enemy.RegisterDroneAlert();
                 }
                 else
                 {
-                    Debug.LogError("Enemy Agent is not attached to the NavMesh!", gameObject);
+                    Debug.LogError(
+                        "Enemy Agent is not attached to the NavMesh!",
+                        gameObject
+                    );
                 }
             }
             else
             {
-                Debug.LogError($"Unable to place NavMeshAgent on NavMesh. Tried to use {position}.", gameObject);
+                Debug.LogError(
+                    $"Unable to place NavMeshAgent on NavMesh. Tried to use {position}.",
+                    gameObject
+                );
             }
         }
         else
         {
-            Debug.LogError($"Unable to fetch enemy of type {spawnIndex} from object pool. Out of objects?", gameObject);
+            Debug.LogError(
+                $"Unable to fetch enemy of type {spawnIndex} from object pool. Out of objects?",
+                gameObject
+            );
         }
     }
 
