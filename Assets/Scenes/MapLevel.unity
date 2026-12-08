@@ -1225,7 +1225,7 @@ MonoBehaviour:
   customRendering: 0
   useFog: 0
   bakingCam: {fileID: 0}
-  renderId: 561
+  renderId: 0
 --- !u!215 &234960708
 ReflectionProbe:
   m_ObjectHideFlags: 0
@@ -2693,6 +2693,10 @@ PrefabInstance:
       propertyPath: OnPlayerEnter.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 520425654859008664, guid: 6f878861e7bbbb64683f000ca74776ef, type: 3}
+      propertyPath: defaultState
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 646304341498295876, guid: 6f878861e7bbbb64683f000ca74776ef, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.000002861023
@@ -2871,6 +2875,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6704051353822129314, guid: 6f878861e7bbbb64683f000ca74776ef, type: 3}
+    - {fileID: 8151525240224466223, guid: 6f878861e7bbbb64683f000ca74776ef, type: 3}
+    - {fileID: 4022755954205433776, guid: 6f878861e7bbbb64683f000ca74776ef, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -9421,15 +9427,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7464565656194238644, guid: 75a29ae539dfc41c9a01cd7c8453851e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.00023998118
+      value: -0.0001694234
       objectReference: {fileID: 0}
     - target: {fileID: 7464565656194238644, guid: 75a29ae539dfc41c9a01cd7c8453851e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00044028557
+      value: -0.00039856913
       objectReference: {fileID: 0}
     - target: {fileID: 7464565656194238644, guid: 75a29ae539dfc41c9a01cd7c8453851e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.00013037377
+      value: -0.00028442792
       objectReference: {fileID: 0}
     - target: {fileID: 7796881684916308946, guid: 75a29ae539dfc41c9a01cd7c8453851e, type: 3}
       propertyPath: m_Mesh
@@ -12400,6 +12406,10 @@ PrefabInstance:
     - target: {fileID: 1391162879808874215, guid: 49e27af18195e41cdbf734972083f6f2, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2278559276711752862, guid: 49e27af18195e41cdbf734972083f6f2, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 27.265747
       objectReference: {fileID: 0}
     - target: {fileID: 2503901095770916002, guid: 49e27af18195e41cdbf734972083f6f2, type: 3}
       propertyPath: m_AnchorMax.y

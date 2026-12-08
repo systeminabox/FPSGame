@@ -141,6 +141,7 @@ MonoBehaviour:
   itemName: {fileID: 8254740621230873020}
   itemQuantity: {fileID: 6956725275236891436}
   quantity: 0
+  nullSprite: {fileID: 21300000, guid: 132e0689bdd4f6c47bd15fcdaf459fb2, type: 3}
 --- !u!114 &100232590969182055
 MonoBehaviour:
   m_ObjectHideFlags: 0

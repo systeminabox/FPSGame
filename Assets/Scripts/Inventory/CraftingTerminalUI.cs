@@ -194,12 +194,19 @@ public class CraftingTerminalUI : MonoBehaviour
                 
                 allInputsInInventory = containsInput1 && containsInput2 && containsInput3;
                 
-                if(!allInputsInInventory) continue;
+                
                 
                 var newItem = Resources.Load("PlayerItem") as GameObject;
                 var newItemInstance = Instantiate(newItem, recipeScrollRect.content.transform);
                 var itemUI = newItemInstance.GetComponent<ItemUI>();
-                
+                if(!allInputsInInventory)
+                {
+                    var block = itemUI.itemButton.colors;
+                    block.normalColor = itemUI.cannotAffordColorTint;
+                    itemUI.itemButton.colors = block;
+                }
+
+
                 itemUI.itemButton.onClick.AddListener(() => SetTargetRecipe(craftingRecipe));
                 
                 itemUI.UpdateUI(craftingRecipe.output, 0);
@@ -226,31 +233,51 @@ public class CraftingTerminalUI : MonoBehaviour
         
         //pull info from player inventory
         
-        var playerinput1 = _playerInventoryContainer.items[recipe.input1]/recipe.input1Count;
-        var playerinput2 = _playerInventoryContainer.items[recipe.input2]/recipe.input2Count;
+        var playerinput1 = _playerInventoryContainer.GetItemQuantity(recipe.input1);
+        var playerinput2 = _playerInventoryContainer.GetItemQuantity(recipe.input2);
         int playerinput3 = -1;
         
-        inputSlot1.UpdateItem(recipe.input1,playerinput1);
-        inputSlot2.UpdateItem(recipe.input2,playerinput2);
+        inputSlot1.UpdateItem(recipe.input1,playerinput1,recipe.input1Count);
+        inputSlot2.UpdateItem(recipe.input2,playerinput2,recipe.input2Count);
 
         maxCraftable = 0;
         
         if (recipe.input3 != null)
         {
-            playerinput3 = _playerInventoryContainer.items[recipe.input3]/recipe.input3Count;
-            inputSlot3.UpdateItem(recipe.input3,playerinput3);
+            playerinput3 = _playerInventoryContainer.GetItemQuantity(recipe.input3);
+            inputSlot3.UpdateItem(recipe.input3,playerinput3,recipe.input3Count);
             
         }
         else
         {
-            inputSlot3.UpdateItem(null,0);
+            inputSlot3.UpdateItem(null,0, 0);
             playerinput3 = 0;
             
         }
         maxCraftable = 1;
         
         
-        outputSlot.UpdateItem(recipe.output,maxCraftable);
+        outputSlot.UpdateItem(recipe.output,recipe.outputCount,recipe.outputCount, false);
+        
+    }
+
+    bool CanAffordRecipe(CraftingRecipe recipe)
+    {
+        var playerinput1 = _playerInventoryContainer.GetItemQuantity(recipe.input1);
+        if (playerinput1 < recipe.input1Count) return false;
+        var playerinput2 = _playerInventoryContainer.GetItemQuantity(recipe.input2);
+        if (playerinput2 < recipe.input2Count) return false;
+        var playerinput3 = -1;
+        if (recipe.input3 != null)
+        {
+            playerinput3 = _playerInventoryContainer.GetItemQuantity(recipe.input3);
+        }
+        else
+        {
+            return playerinput1 >= recipe.input1Count && playerinput2 >= recipe.input2Count;
+        }
+        
+        return playerinput3 >= recipe.input3Count;
         
     }
 
@@ -261,6 +288,8 @@ public class CraftingTerminalUI : MonoBehaviour
         if (isCrafting) return;
         
         Debug.Log("Crafting");
+        
+        if (!CanAffordRecipe(_targetRecipe)) return;
         
         isCrafting = true;
         var maxTime = maxCraftable * timePerCraft;
@@ -286,6 +315,12 @@ public class CraftingTerminalUI : MonoBehaviour
     {
         Debug.Log("Crafting on next frame");
         yield return null;
+
+        if (!CanAffordRecipe(_targetRecipe))
+        {
+            isCrafting = false;
+            yield break;
+        }
 
         int quantityPerCraftInput1 = _targetRecipe.input1Count;
         int quantityPerCraftInput2 = _targetRecipe.input2Count;

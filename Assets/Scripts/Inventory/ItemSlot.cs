@@ -10,6 +10,7 @@ public class ItemSlot : MonoBehaviour
     [SerializeField] TextMeshProUGUI itemQuantity;
     public ItemDefinition Item { get; private set; }
     [SerializeField] private int quantity;
+    [SerializeField] private Sprite nullSprite;
     
     private Button slotButton;
     
@@ -26,12 +27,12 @@ public class ItemSlot : MonoBehaviour
 
     void HideItem()
     {
-        itemImage.sprite = null;
+        itemImage.sprite = nullSprite;
         itemName.text = "";
         itemQuantity.text = "";
     }
 
-    public void UpdateItem(ItemDefinition item, int quantityIn)
+    public void UpdateItem(ItemDefinition item, int quantityInInventory, int recipeCount = 0, bool showRecipeCount = true)
     {
         if (item == null)
         {
@@ -39,15 +40,32 @@ public class ItemSlot : MonoBehaviour
             return;
         }
         
-        this.quantity = quantityIn;
+        this.quantity = quantityInInventory;
         if (itemName != null) itemName.text = item.DisplayName;
         if (itemQuantity != null)
         {
-            if (quantity > 1) itemQuantity.text = quantity.ToString();
-            else itemQuantity.text = "";
-            
+            if (showRecipeCount)
+            {
+                itemQuantity.text = $"{quantityInInventory}/{recipeCount}";
+            }
+            else
+            {
+                itemQuantity.text = $"{quantityInInventory}";
+            }
         }
-        if (itemImage != null) itemImage.sprite = item.Icon;
+
+        if (itemImage != null)
+        {
+            if (item.Icon != null)
+            {
+                itemImage.sprite = item.Icon;
+            }
+            else
+            {
+                itemImage.sprite = nullSprite;
+            }
+        }
+        
         
     }
 

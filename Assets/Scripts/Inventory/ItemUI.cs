@@ -12,6 +12,8 @@ public class ItemUI : MonoBehaviour
     [SerializeField] Image itemImage;
     [SerializeField] TextMeshProUGUI itemQuantity;
     [SerializeField] public Button itemButton;
+    [SerializeField] public Color affordColorTint;
+    [SerializeField] public Color cannotAffordColorTint;
     
     
     
