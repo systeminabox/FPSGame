@@ -878,8 +878,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 20.196066, y: 3.7842598, z: 39.045216}
-  m_Center: {x: 10.590673, y: 1.3921299, z: 17.18416}
+  m_Size: {x: 33.686142, y: 18.130823, z: 39.045216}
+  m_Center: {x: 12.1270275, y: 8.565412, z: 17.184162}
 --- !u!4 &164796905
 Transform:
   m_ObjectHideFlags: 0
@@ -889,7 +889,7 @@ Transform:
   m_GameObject: {fileID: 164796902}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.5843792, z: -0, w: 0.81148076}
-  m_LocalPosition: {x: -30.591347, y: 36.31, z: -192.61871}
+  m_LocalPosition: {x: -30.591347, y: 27.42, z: -192.61871}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1366,7 +1366,7 @@ MonoBehaviour:
   customRendering: 0
   useFog: 0
   bakingCam: {fileID: 0}
-  renderId: 0
+  renderId: 11914
 --- !u!215 &234960708
 ReflectionProbe:
   m_ObjectHideFlags: 0
@@ -1758,8 +1758,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 20.196066, y: 19.697601, z: 39.045216}
-  m_Center: {x: 10.590665, y: -6.564541, z: 17.184162}
+  m_Size: {x: 12.589123, y: 19.697601, z: 83.6319}
+  m_Center: {x: 6.787238, y: -6.564541, z: 29.961475}
 --- !u!4 &346797430
 Transform:
   m_ObjectHideFlags: 0
@@ -1768,13 +1768,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 346797427}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.84538037, z: -0, w: 0.53416485}
-  m_LocalPosition: {x: 27.882324, y: 36.31, z: -108.75436}
+  m_LocalRotation: {x: -0, y: 0.97674775, z: -0, w: 0.21439172}
+  m_LocalPosition: {x: 21.2, y: 36.31, z: -131.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 115.425, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 155.24, z: 0}
 --- !u!1001 &359623473
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6190,7 +6190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialTrigger
   tutorialMessage: "HOSTILE DRONES IN THE AREA \n\nYour Laser Gun does wonders on
-    Drones!\n\nMUST GET CLOSE DAMAGE"
+    Drones!\n\nMUST GET CLOSE TO DAMAGE"
 --- !u!65 &1041422505
 BoxCollider:
   m_ObjectHideFlags: 0
