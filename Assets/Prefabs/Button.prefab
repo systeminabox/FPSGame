@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5266493400699587527}
   - component: {fileID: 6293866568186558517}
   - component: {fileID: 6891708045253658292}
+  - component: {fileID: 5533454501410062749}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -145,6 +146,19 @@ MonoBehaviour:
           m_StringArgument: Respawn_Level
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5533454501410062749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439209383201362188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7b2495ac16344484d317b54d3429b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonWrapper
+  clickSound: {fileID: 8300000, guid: d31e2b0620524064ca36d2502ad04bc3, type: 3}
 --- !u!1 &1744233873834616468
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,8 +226,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 616bfc1dda80fc549a5e244568407ec4, type: 2}
-  m_sharedMaterial: {fileID: -713505293984387412, guid: 616bfc1dda80fc549a5e244568407ec4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -224,6 +224,7 @@ GameObject:
   - component: {fileID: 4708525034586809627}
   - component: {fileID: 4708525034586809626}
   - component: {fileID: 4708525034586809621}
+  - component: {fileID: -703513271959472724}
   m_Layer: 5
   m_Name: Btn08White
   m_TagString: Untagged
@@ -334,3 +335,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-703513271959472724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4708525034586809623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7b2495ac16344484d317b54d3429b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonWrapper
+  clickSound: {fileID: 8300000, guid: d31e2b0620524064ca36d2502ad04bc3, type: 3}

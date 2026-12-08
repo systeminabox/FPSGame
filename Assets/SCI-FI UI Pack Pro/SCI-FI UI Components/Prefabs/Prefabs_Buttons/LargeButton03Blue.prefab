@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1926947709759666874}
   - component: {fileID: 1926947709759666875}
   - component: {fileID: 1926947709759666876}
+  - component: {fileID: -6079502333582821892}
   m_Layer: 5
   m_Name: LargeButton03Blue
   m_TagString: Untagged
@@ -121,6 +122,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-6079502333582821892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926947709759666878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7b2495ac16344484d317b54d3429b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonWrapper
+  clickSound: {fileID: 8300000, guid: d31e2b0620524064ca36d2502ad04bc3, type: 3}
 --- !u!1 &1926947709839249545
 GameObject:
   m_ObjectHideFlags: 0
