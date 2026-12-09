@@ -1366,7 +1366,7 @@ MonoBehaviour:
   customRendering: 0
   useFog: 0
   bakingCam: {fileID: 0}
-  renderId: 2
+  renderId: 513
 --- !u!215 &234960708
 ReflectionProbe:
   m_ObjectHideFlags: 0
@@ -6103,11 +6103,7 @@ MonoBehaviour:
     Does Wonders On Drones!
 
 
-    MUST GET CLOSE TO DAMAGE
-
-
-    Return To The Ship
-    For Health And Recharge'
+    MUST GET CLOSE TO DAMAGE'
 --- !u!65 &1041422505
 BoxCollider:
   m_ObjectHideFlags: 0
