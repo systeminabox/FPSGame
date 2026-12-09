@@ -36,6 +36,8 @@ public class CraftingTerminalUI : MonoBehaviour
     private CraftingRecipe _targetRecipe;
     private int maxCraftable = 0;
     
+    private bool _isRecipePickerOpen = false;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -88,7 +90,15 @@ public class CraftingTerminalUI : MonoBehaviour
                 OpenCraftingUI(false);
             }
         }
-        
+
+        if (InputManager.Instance.MenuOpenClosedInput)
+        {
+            if(open)
+            {
+                OpenCraftingUI(false);
+            }
+        }
+
     }
 
     public void OpenPlayerInventory(bool shouldOpen = true)
@@ -101,6 +111,7 @@ public class CraftingTerminalUI : MonoBehaviour
             InputManager.SetCursorState(false);
             RefreshCraftingUI();
             open = true;
+            GameManager.Instance.PauseGame();
         }
         else
         {
@@ -111,6 +122,7 @@ public class CraftingTerminalUI : MonoBehaviour
             Debug.Log("Closing crafting window");
             onCraftingWindowClosed?.Invoke();
             open = false;
+            GameManager.Instance.ResumeGame();
         }
         
     }
@@ -125,6 +137,7 @@ public class CraftingTerminalUI : MonoBehaviour
             RefreshCraftingUI();
             InputManager.SetCursorState(false);
             open = true;
+            GameManager.Instance.PauseGame();
         }
         else
         {
@@ -135,6 +148,7 @@ public class CraftingTerminalUI : MonoBehaviour
             Debug.Log("Closing crafting window");
             onCraftingWindowClosed?.Invoke();
             open = false;
+            GameManager.Instance.ResumeGame();
         }
     }
 

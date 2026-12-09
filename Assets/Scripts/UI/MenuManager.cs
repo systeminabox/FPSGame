@@ -30,7 +30,7 @@ public class MenuManager : MonoBehaviour
     
     GraphicsManager graphicsManager;
     
-    private bool isPaused;
+    
     
     Resolution[] resolutions;
 
@@ -56,7 +56,7 @@ public class MenuManager : MonoBehaviour
         {
             
             
-            if (!isPaused)
+            if (!GameManager.Instance.IsGamePaused)
             {
                 if(SceneManager.GetActiveScene().buildIndex == 0) return;
                 Pause();
@@ -71,9 +71,7 @@ public class MenuManager : MonoBehaviour
     #region Pause/Unpause
     public void Pause()
     {
-        Time.timeScale = 0;
-        
-        isPaused = true;
+        //Time.timeScale = 0;
         
         GameManager.Instance.PauseGame();
         
@@ -83,8 +81,7 @@ public class MenuManager : MonoBehaviour
 
     public void Unpause()
     {
-        isPaused = false;
-        Time.timeScale = 1;
+        
 
         CloseAllMenus();
 

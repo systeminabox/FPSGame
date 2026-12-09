@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public bool playerCanMove = true;
 
     public bool IsGamePaused { get; private set;}
+    public bool CanPause {get; set;} = true;
     
     public void RegisterPlayer(GameObject player)
     {
@@ -87,10 +88,13 @@ public class GameManager : MonoBehaviour
 
     public void PauseGame()
     {
+        if (!CanPause) return;
+        
         IsGamePaused = true;
         Time.timeScale = 0;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+        CanPause = false;
         SetPlayerCanMove(false);
     }
     public void ResumeGame()
@@ -99,6 +103,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1;
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        CanPause = true;
         SetPlayerCanMove(true);
     }
     public void TogglePause()
