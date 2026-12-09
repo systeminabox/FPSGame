@@ -1489,80 +1489,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1502690964328270912, guid: 0128efbac68cb4a40a01bed80702b193, type: 3}
   m_PrefabInstance: {fileID: 235498439}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &238640532
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 238640535}
-  - component: {fileID: 238640534}
-  - component: {fileID: 238640533}
-  m_Layer: 0
-  m_Name: TutorialLaserTip (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &238640533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 238640532}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf6c361cf9b0db24a8f88eb24d3824f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TutorialTrigger
-  tutorialMessage: 'Use Your Laser Gun To Collect Resources
-
-
-    Bring Back Resources
-    To Crafting Terminal
-
-
-    RESOURCES ARE HIGHLIGHTED'
---- !u!65 &238640534
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 238640532}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.379627, y: 3.5006943, z: 4.611747}
-  m_Center: {x: 2.682443, y: 1.2503471, z: 2.3096347}
---- !u!4 &238640535
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 238640532}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.37462407, z: -0, w: 0.92717683}
-  m_LocalPosition: {x: -63.632946, y: 36.31, z: -145.72932}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 44.002, z: 0}
 --- !u!4 &239446060 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7350520494081998743, guid: fc1431f2e8bddde4aace60686e4de623, type: 3}
@@ -6163,8 +6089,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf6c361cf9b0db24a8f88eb24d3824f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialTrigger
-  tutorialMessage: "HOSTILE DRONES IN THE AREA \n\nYour Laser Gun does wonders on
-    Drones!\n\nMUST GET CLOSE TO DAMAGE\n\nReturn to the Ship for Health and Recharge"
+  tutorialMessage: 'Use Your Laser Gun To Collect Resources
+
+
+    Bring Back Resources
+    To The Crafting Terminal
+
+
+    RESOURCES ARE HIGHLIGHTED
+
+
+    Your Laser Gun
+    Does Wonders On Drones!
+
+
+    MUST GET CLOSE TO DAMAGE
+
+
+    Return To The Ship
+    For Health And Recharge'
 --- !u!65 &1041422505
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16195,7 +16138,6 @@ SceneRoots:
   - {fileID: 1058427015}
   - {fileID: 540503844}
   - {fileID: 1041422506}
-  - {fileID: 238640535}
   - {fileID: 164796905}
   - {fileID: 1083948206}
   - {fileID: 1141790032}
