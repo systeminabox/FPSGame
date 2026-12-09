@@ -11964,7 +11964,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   NumberOfEnemies: 10
-  DelayBeforeFirstWave: 300
+  DelayBeforeFirstWave: 120
   SpawnInterval: 120
   EnemyPrefabs:
   - {fileID: 6462222311778585352, guid: 78a8f931154d9074dbb4af41b734b783, type: 3}
