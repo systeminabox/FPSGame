@@ -73,6 +73,14 @@ public class EnemySpawner : MonoBehaviour
         DoSpawnEnemy(Random.Range(0, EnemyPrefabs.Count));
     }
 
+    public void SpawnFromCommand(int spawnCount)
+    {
+        for (int i = 0; i < spawnCount; i++)
+        {
+            DoSpawnEnemy(Random.Range(0, EnemyPrefabs.Count));
+        }
+    }
+
     private void DoSpawnEnemy(int spawnIndex)
     {
         PoolableObject poolableObject =

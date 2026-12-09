@@ -34,6 +34,12 @@ void Update()
         creditsPanel.SetActive(true);
     }
 
+    public void CloseCredits()
+    {
+        creditsPanel.SetActive(false);
+        mainMenuPanel.SetActive(true);
+    }
+
     public void BackToMainMenu()
     {
         optionsPanel.SetActive(false);

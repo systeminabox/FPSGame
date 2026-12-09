@@ -21,6 +21,12 @@ public static class PlayerCommands
     {
         SceneManager.LoadScene(sceneName);
     }
+    
+    [DebugCommand("spawnEnemy", "spawnEnemy <int spawnCount>")]
+    private static void SpawnEnemy(int spawnCount = 1)
+    {
+        GameObject.FindAnyObjectByType<EnemySpawner>().SpawnFromCommand(spawnCount);
+    }
 
     [DebugCommand("saveDir")]
     private static void SaveDir()

@@ -77,12 +77,12 @@ public class DebugConsole : MonoBehaviour
 
     public void OnSelected()
     {
-        InputSystem.actions.FindActionMap("Player").Disable();
+        InputManager.Instance.SetPlayerCanMove(false);
     }
 
     public void OnDeselected()
     {
-        InputSystem.actions.FindActionMap("Player").Enable();
+        InputManager.Instance.SetPlayerCanMove(true);
     }
 
     public void OnSubmit()

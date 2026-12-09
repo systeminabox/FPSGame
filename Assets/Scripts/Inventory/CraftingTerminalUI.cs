@@ -137,7 +137,8 @@ public class CraftingTerminalUI : MonoBehaviour
             RefreshCraftingUI();
             InputManager.SetCursorState(false);
             open = true;
-            GameManager.Instance.PauseGame();
+            GameManager.Instance.CanPause = false;
+            GameManager.Instance.SetPlayerCanMove(false);
         }
         else
         {
@@ -306,7 +307,7 @@ public class CraftingTerminalUI : MonoBehaviour
         if (!CanAffordRecipe(_targetRecipe)) return;
         
         isCrafting = true;
-        var maxTime = maxCraftable * timePerCraft;
+        var maxTime = timePerCraft;
         StartCoroutine(CraftRoutine());
         StartCoroutine(AnimateProgressBar(maxTime));
         
@@ -346,6 +347,7 @@ public class CraftingTerminalUI : MonoBehaviour
             RefreshCraftingUI();
             Debug.Log("Crafting item " + i);
             yield return new WaitForSeconds(timePerCraft);
+            Debug.Log("Crafting item " + i + " done");
             _playerInventoryContainer.RemoveItem(_targetRecipe.input1, quantityPerCraftInput1);
             inputSlot1.UpdateItem(_targetRecipe.input1, _playerInventoryContainer.GetItemQuantity( _targetRecipe.input1));
             _playerInventoryContainer.RemoveItem(_targetRecipe.input2, quantityPerCraftInput2);
