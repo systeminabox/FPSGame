@@ -1,4 +1,5 @@
-﻿using Unity.Cinemachine;
+﻿using System;
+using Unity.Cinemachine;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -28,6 +29,7 @@ public class Controller : MonoBehaviour
     
     protected InputManager InputManager;
     
+    
     protected static float ClampAngle(float lfAngle, float lfMin, float lfMax)
     {
         if (lfAngle < -360f) lfAngle += 360f;
@@ -39,6 +41,13 @@ public class Controller : MonoBehaviour
     {
         CharacterController = GetComponent<CharacterController>();
         InputManager = InputManager.Instance;
+        
+        GameManager.Instance.OnUpdateSensitivity += UpdateSensitivity;
+    }
+    
+    private void UpdateSensitivity(float sensitivity)
+    {
+        LookSensitivity = sensitivity;
     }
     
     public void SetCanMove(bool canMove)

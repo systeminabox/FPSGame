@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -21,6 +22,9 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject _gamepadControlsMenuFirst;
     [SerializeField] private GameObject _volumeSettingsMenuFirst;
     [SerializeField] private GameObject _graphicsMenuFirst;
+    
+    [SerializeField] private Slider sensitivitySlider;
+    [SerializeField] private TextMeshProUGUI sensitivityValue;
     
     [SerializeField] private VolumeSettings volumeSettings;
     
@@ -136,6 +140,7 @@ public class MenuManager : MonoBehaviour
         _gamepadControlsCanvas.SetActive(false);
         _volumeSettingsCanvas.SetActive(false);
         _graphicsCanvas.SetActive(false);
+        UpdateSensitivity();
         EventSystem.current.SetSelectedGameObject(_keyboardControlsMenuFirst);
     }
 
@@ -207,6 +212,20 @@ public class MenuManager : MonoBehaviour
     public void OnGamepadControlsPressed()
     {
         OpenGamepadControlsMenu();
+    }
+
+    public void OnSensitivitiesChanged()
+    {
+        PlayerPrefs.SetFloat("MouseSens", sensitivitySlider.value);
+        sensitivityValue.text = sensitivitySlider.value.ToString("F1");
+        GameManager.Instance.OnUpdateSensitivity.Invoke(sensitivitySlider.value);
+    }
+
+    public void UpdateSensitivity()
+    {
+        float sensitivity = PlayerPrefs.GetFloat("MouseSens", .1f);
+        sensitivitySlider.value = sensitivity;
+        sensitivityValue.text = sensitivitySlider.value.ToString("F1");
     }
 
     public void OnKeyboardBackPressed()

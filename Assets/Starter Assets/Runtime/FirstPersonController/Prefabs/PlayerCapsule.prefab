@@ -608,7 +608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMine
   mineCooldown: 0.5
-  interactRange: 10
+  interactRange: 20
   mineDamage: 10
   mineLayer:
     serializedVersion: 2
@@ -617,6 +617,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   mineRoot: {fileID: 6887132430673674605}
+  crosshair: {fileID: 0}
   laserBeam: {fileID: 4991043598411683194}
   chargeBar: {fileID: 0}
   chargeDepletedUI: {fileID: 0}

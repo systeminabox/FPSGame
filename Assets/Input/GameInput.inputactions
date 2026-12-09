@@ -47,7 +47,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Roll",
+                    "name": "Crouch",
                     "type": "Button",
                     "id": "78d150e6-7ed7-4b63-9bb1-a8afe7d62cc6",
                     "expectedControlType": "",
@@ -280,7 +280,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
-                    "action": "Roll",
+                    "action": "Crouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -291,7 +291,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "Roll",
+                    "action": "Crouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

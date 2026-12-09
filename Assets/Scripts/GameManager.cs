@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
     public GameObject Player { get; private set; }
     
 
-    
+    public Action<float> OnUpdateSensitivity;
     
     public List<string> VisitedScenes;
     
