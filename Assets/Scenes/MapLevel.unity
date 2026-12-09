@@ -858,7 +858,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf6c361cf9b0db24a8f88eb24d3824f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialTrigger
-  tutorialMessage: IRON ORE RESOURCE
+  tutorialMessage: 'IRON ORE RESOURCE
+
+
+    Return to the Ship to Recharge Your Gun'
 --- !u!65 &164796904
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1366,7 +1369,7 @@ MonoBehaviour:
   customRendering: 0
   useFog: 0
   bakingCam: {fileID: 0}
-  renderId: 513
+  renderId: 0
 --- !u!215 &234960708
 ReflectionProbe:
   m_ObjectHideFlags: 0
